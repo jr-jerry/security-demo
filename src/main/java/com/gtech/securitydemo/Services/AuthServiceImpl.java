@@ -3,7 +3,11 @@ package com.gtech.securitydemo.Services;
 import com.gtech.securitydemo.Util.JwtUtil;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Service;
 
 import java.security.Key;
@@ -17,15 +21,23 @@ import java.util.Map;
  */
 @Service
 public class AuthServiceImpl implements AuthService {
-    public AuthServiceImpl(JwtUtil jwtUtil) {
+    public AuthServiceImpl(JwtUtil jwtUtil, AuthenticationManager authenticationManager) {
         this.jwtUtil = jwtUtil;
+        this.authenticationManager = authenticationManager;
     }
+
+    private AuthenticationManager authenticationManager;
+
 
     private final JwtUtil jwtUtil;
 
     @Override
-    public String userLogin( ) {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        return jwtUtil.generateToken(username);
+    public String userLogin(String sendUsername,String password ) {
+        UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(sendUsername,password);
+
+        Authentication authentication=authenticationManager.authenticate(token);
+        String verifiedUserName= ((User)authentication.getPrincipal()).getUsername();
+        System.out.println("verifiedUserName:"+verifiedUserName);
+        return jwtUtil.generateToken(verifiedUserName);
     }
 }

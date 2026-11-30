@@ -4,7 +4,9 @@ import com.gtech.securitydemo.Filter.JwtFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 
@@ -33,7 +35,9 @@ public class SecurityConfig {
     public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
        return http.authorizeHttpRequests(
                 authorizeRequests ->
-                        authorizeRequests.requestMatchers(HttpMethod.POST,"/api/authenticate/signUp").permitAll()
+                        authorizeRequests
+                                .requestMatchers(HttpMethod.POST,"/api/authenticate/login").permitAll()
+                                .requestMatchers(HttpMethod.POST,"/api/authenticate/signUp").permitAll()
                                 .requestMatchers("/h2-console/*").permitAll()
                                 .anyRequest().authenticated()
                )
@@ -41,9 +45,12 @@ public class SecurityConfig {
                .csrf(csrf -> csrf.disable())
                .sessionManagement(sessionManagement ->sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
-                .httpBasic(Customizer.withDefaults())
                 .build();
 
+    }
+    @Bean
+    public AuthenticationManager authenticationManagerBean(AuthenticationConfiguration authenticationConfiguration) throws Exception {
+        return authenticationConfiguration.getAuthenticationManager();
     }
 @Bean
 public PasswordEncoder passwordEncoder() {

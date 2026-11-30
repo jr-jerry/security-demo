@@ -55,7 +55,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
             }
         }catch(Exception e){
-           log.info("Something went wrong with token"+e.getMessage());
+           log.error("Something went wrong with token"+e);
         }
 
         filterChain.doFilter(request,response);

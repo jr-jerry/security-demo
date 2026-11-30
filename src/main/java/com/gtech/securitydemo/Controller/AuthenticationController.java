@@ -27,10 +27,10 @@ public class AuthenticationController {
         personService.save(person);
        return new ResponseEntity<>("Success full SignUp",HttpStatus.CREATED) ;
     }
-    @GetMapping("/login")
-    public ResponseEntity<Map<String,String>> login(){
-
-        String access_token=authService.userLogin();
+    @PostMapping("/login")
+    public ResponseEntity<Map<String,String>> login(@RequestBody Person person){
+        // authentication mechanism trigger for incoming user credentail !
+        String access_token=authService.userLogin(person.getUsername(),person.getPassword());
         Map<String,String> map=Map.of("access_token",access_token);
         // return that access-token to user
         return new ResponseEntity<>(map,HttpStatus.OK);
