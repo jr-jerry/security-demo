@@ -1,5 +1,7 @@
 package com.gtech.securitydemo.Services;
 
+import java.util.Map;
+
 public interface AuthService {
-    String userLogin(String sendUsername,String password );
+    Map<String,String> userLogin(String sendUsername, String password );
 }

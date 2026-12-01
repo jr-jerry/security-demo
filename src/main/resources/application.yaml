@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: security-demo
   h2:
@@ -13,3 +15,10 @@ spring:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
+
+
+JWT_KEY: ${JWT_KEY}
+ACCESS_TOKEN_EXP: ${ACCESS_TOKEN_EXP}
+
+REFRESH_KEY: ${REFRESH_KEY}
+REFRESH_TOKEN_EXP: ${REFRESH_TOKEN_EXP}

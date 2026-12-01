@@ -32,12 +32,17 @@ public class AuthServiceImpl implements AuthService {
     private final JwtUtil jwtUtil;
 
     @Override
-    public String userLogin(String sendUsername,String password ) {
+    public Map<String,String> userLogin(String sendUsername,String password ) {
         UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(sendUsername,password);
 
         Authentication authentication=authenticationManager.authenticate(token);
+
         String verifiedUserName= ((User)authentication.getPrincipal()).getUsername();
         System.out.println("verifiedUserName:"+verifiedUserName);
-        return jwtUtil.generateToken(verifiedUserName);
+
+        String access_token=jwtUtil.generateToken(verifiedUserName);
+        String refresh_token=jwtUtil.generateRefreshToken(verifiedUserName);
+
+        return Map.of("access_token",access_token,"refresh_token",refresh_token);
     }
 }
